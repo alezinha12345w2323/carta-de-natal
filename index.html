@@ -45,10 +45,12 @@ body{color:#f4efff;background-color:#0b1030;background-image:radial-gradient(1.5
 .abrindo .selo{opacity:0}
 .carta:not([hidden]){animation:desdobrar .9s ease-out;transform-origin:top}
 @keyframes desdobrar{from{opacity:0;transform:perspective(900px) rotateX(-70deg) scale(.85)}}
-@media (prefers-reduced-motion:reduce){.carta:not([hidden]){animation:none}}
 .piano .dica{background:#e8b84b}
+body{isolation:isolate}
+body{background-color:#0b1030;background-image:radial-gradient(ellipse 90% 45% at 50% 0,#6f8fe866,transparent),radial-gradient(ellipse 70% 40% at 15% 65%,#7b5bc444,transparent),linear-gradient(#152a6e,#0b1440 55%,#060a22);background-attachment:fixed;background-size:100% 100%;background-repeat:no-repeat}
+.estrela{position:fixed;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #bcd4ff;z-index:-1;pointer-events:none;animation:brilhar ease-in-out infinite alternate}
+@keyframes brilhar{from{opacity:.15;scale:.5}}
 @keyframes cair{to{transform:translateY(110vh) rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.floco{display:none}}
 </style>
 </head>
 <body>
@@ -76,7 +78,6 @@ function ver(aberta){
 $("abrir").onclick=()=>{
   const e=$("abrir");
   if(e.classList.contains("abrindo"))return;
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return ver(true);
   e.classList.add("abrindo");
   setTimeout(()=>{ver(true);e.classList.remove("abrindo")},1500);
 };
@@ -126,7 +127,6 @@ function mostrar(){
   if(fim)chuva();
 }
 function chuva(){
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   for(let i=0;i<50;i++){
     const f=document.createElement("span");
     f.className="floco petala";f.setAttribute("aria-hidden","true");
@@ -141,6 +141,12 @@ function jogo(n){
   mostrar();
 }
 mostrar();
+for(let i=0;i<90;i++){
+  const e=document.createElement("span"),t=1+Math.random()**3*3;
+  e.className="estrela";e.setAttribute("aria-hidden","true");
+  e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${t}px;height:${t}px;animation-duration:${1+Math.random()*3}s;animation-delay:-${Math.random()*4}s`;
+  document.body.append(e);
+}
 for(let i=0;i<30;i++){
   const f=document.createElement("span");
   f.className="floco petala";f.setAttribute("aria-hidden","true");
